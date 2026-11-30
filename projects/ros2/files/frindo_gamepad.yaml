@@ -1,0 +1,31 @@
+# teleop_twist_joy settings for Frindo with a PlayStation DualSense controller.
+# Used by frindo_gamepad.launch.py. See part 2 of the Frindo ROS 2 guide.
+#
+# Speeds are matched to Frindo in MC1's NORMAL mode (90% motor power), with the chassis guide's
+# settings: motor.max_rads 8.0, kin.wheel_radius 0.026, kin.track_width 0.172.
+#   fastest straight line = 8.0 x 0.9 x 0.026               = 0.187 m/s
+#   fastest spin          = 8.0 x 0.9 x 2 x 0.026 / 0.172   = 2.18 rad/s
+# The turbo values use the whole of that range. Holding the stick fully diagonal then gives the
+# tightest curve Frindo can drive with its inner wheel stopped.
+#
+# "/**:" applies these settings whatever the node is called. Do not change it to a node name: if
+# the name does not match, the file is silently ignored, including the hold-to-drive button.
+/**:
+  ros__parameters:
+    axis_linear:
+      x: 1                    # left stick, up and down
+    scale_linear:
+      x: 0.112                # normal speed, m/s
+    scale_linear_turbo:
+      x: 0.187                # turbo speed, m/s
+
+    axis_angular:
+      yaw: 0                  # left stick, left and right
+    scale_angular:
+      yaw: 1.31               # normal turning speed, rad/s
+    scale_angular_turbo:
+      yaw: 2.18               # turbo turning speed, rad/s
+
+    enable_button: 5          # R1: hold to drive
+    enable_turbo_button: 4    # L1: hold for turbo
+    require_enable_button: true

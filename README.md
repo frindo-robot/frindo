@@ -3,7 +3,7 @@
 The open robot you print yourself: a 3D-printed chassis, an exact parts list, and closed-loop motor
 control with ROS 2 or Python.
 
-[![The finished Frindo robot, with a Raspberry Pi and camera on its deck](guide-images/thumbs/31.jpg)](guide-images/31.jpg)
+[![A finished Frindo, here built as the ROS 2 robot with a Raspberry Pi and camera on its deck](guide-images/thumbs/31.jpg)](guide-images/31.jpg)
 
 Frindo began in 2009 as an open robotics platform, with published drawings, free to download and
 build yourself. This version is redrawn to print on a standard desktop 3D printer. Motion control
@@ -12,9 +12,13 @@ limiting and encoder odometry for you.
 
 ## Start here
 
-- [Build guide](BUILD.md): 17 steps, from printing the parts to driving the robot
-- [Bill of materials](BUILD.md#bill-of-materials)
-- [3D print files](3D%20files): STL files, plus ready-made print sets in `.3mf`
+1. **Build the chassis.** The [chassis build guide](BUILD.md) takes you from printing the parts to
+   a configured robot base, in 14 steps, with its [bill of materials](BUILD.md#bill-of-materials).
+2. **Choose a project.** The [Frindo projects](projects/README.md) show you what to put on the deck,
+   each with its own parts list. The first is a [ROS 2 robot](projects/ros2/README.md) in three
+   parts: keyboard driving, a game controller, then a camera.
+
+The [3D print files](3D%20files) are STL files, plus ready-made print sets in `.3mf`.
 
 ## No printer?
 
@@ -29,17 +33,17 @@ complete kit with Motion Core MC1, so you don't have to source everything yourse
   No printer? [Use a print service](#no-printer).
 - A [Motion Core MC1](https://firstlayerrobotics.com/motion-core) motor controller
 - Two 12 V gearmotors with encoders, and a 3S LiPo battery
-- A Raspberry Pi 5 and camera, for the robot in the build guide. The deck can carry other electronics.
+- Whatever your project puts on the deck. The ROS 2 project uses a Raspberry Pi 5, and adds a
+  game controller and a camera if you want them.
 
 ## Software
 
 Frindo sends velocity commands to MC1 and gets odometry back, over the open
 [ORCP](https://github.com/orcp-protocol/orcp) serial protocol. You can drive it with either of these:
 
-- **ROS 2:** [`orcp-ros2`](https://github.com/orcp-protocol/orcp-ros2) and the
-  [Getting Started guide for ROS 2](https://firstlayerrobotics.com/Motion_Core_Getting_Started_ROS2_Rev_C.pdf)
-- **Python:** [`orcp-python`](https://github.com/orcp-protocol/orcp-python) and the
-  [Getting Started guide for Python](https://firstlayerrobotics.com/Motion_Core_Getting_Started_Python_Rev_C.pdf)
+- **ROS 2:** the [`orcp-ros2`](https://github.com/orcp-protocol/orcp-ros2) driver. The
+  [ROS 2 project](projects/ros2/README.md) sets it up step by step.
+- **Python:** the [`orcp-python`](https://github.com/orcp-protocol/orcp-python) library.
 
 ## 3D print services
 
@@ -55,7 +59,8 @@ Services that make the Frindo parts to order. To list one here, email
 The robot's design files and this documentation are released under
 [CC BY-SA 4.0](LICENSE). You may modify, print and sell them, as long as you give credit and share
 your changes under the same licence. The image script, `make-guide-images.py`, is under the MIT
-licence, as stated in the file.
+licence, as stated in the file, as are the scripts and launch files in
+[`projects/ros2/files`](projects/ros2/files).
 
 To give credit, use: *Frindo by Jonathan Luke, [frindo.org](https://frindo.org)*.
 

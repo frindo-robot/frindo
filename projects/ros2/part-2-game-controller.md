@@ -140,7 +140,11 @@ exit
 ```
 
 The light on the controller should stop flashing and stay on. `trust` means the Pi remembers the
-controller, so next time you only need to press the PS button to reconnect.
+controller, so you only pair it once.
+
+> [!TIP]
+> **To reconnect later, press the PS button on its own.** Don't hold Create as well: that puts the
+> controller back into pairing mode, where it waits for a new device and won't reconnect to the Pi.
 
 ---
 
@@ -316,7 +320,7 @@ switch, or an emergency stop button on J3 if you have fitted one.
 | `joy_enumerate_devices` shows a heading but no controller | Not in the `input` group. See the end of step 1, and reboot |
 | Paired and connected, but no controller appears | The Bluetooth settings in step 1 did not take effect. Check both `grep` commands, then `sudo systemctl restart bluetooth` and reconnect |
 | The controller will not pair | Turn off Bluetooth on any other device it has paired with, then try step 2 again |
-| Needs pairing again after every restart | You missed `trust` in step 2 |
+| The controller won't reconnect | Press **only** the PS button. Holding Create and PS together puts it into pairing mode instead. If PS alone doesn't work, check you ran `trust` in step 2 |
 | The robot does nothing | Are you holding R1? Check `buttons` position 5 changes in step 4 |
 | The robot stops while you hold the stick | The controller has gone to sleep or lost its connection. Press PS. If it keeps happening, check the controller's battery |
 | The robot turns the wrong way | Put a minus sign in front of both angular scale values in `frindo_gamepad.yaml`. Do not change the motor or encoder direction settings, which are already right |

@@ -331,8 +331,8 @@ Check these before you plug in the battery:
 - The robot is standing on a block, box or mug placed under the battery, so that **both wheels are
   off the table**. The wheels will turn in the next step.
 
-Plug in the battery and turn on the switch. The red LED on MC1 should blink about once a second,
-which means it is running.
+Plug in the battery and turn on the switch. The green LED on MC1 should light, which means it is
+running. A flashing red LED means MC1 has found a fault, such as an open link on J2 or J3.
 
 > [!NOTE]
 > MC1 always needs the battery, even when it is plugged into a computer. Its USB port carries data

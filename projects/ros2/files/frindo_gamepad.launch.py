@@ -7,6 +7,7 @@ Starts:
   - orcp_driver       MC1 on /dev/mc1, in NORMAL mode, with a 0.5 s command watchdog
   - joy_node          reads the controller, repeating its state 20 times a second
   - teleop_twist_joy  turns stick movements into speed commands, using frindo_gamepad.yaml
+  - frindo_pad_reset  the Options button clears an MC1 fault; each fault prints an ERROR line
   - after 5 s, switches MC1's motors on. Nothing moves until you hold the R1 button.
 
 With camera:=true it also starts the camera and the Foxglove bridge (part 3 of the guide).
@@ -53,6 +54,10 @@ def generate_launch_description():
         Node(package="teleop_twist_joy", executable="teleop_node",
              name="teleop_twist_joy_node", output="screen",
              parameters=[os.path.join(HERE, "frindo_gamepad.yaml")]),
+
+        # The Options button clears an MC1 fault, and every fault prints one clear ERROR line.
+        ExecuteProcess(output="screen",
+                       cmd=["python3", os.path.join(HERE, "frindo_pad_reset.py")]),
 
         # Part 3: the camera, sending compressed pictures that Foxglove can show.
         Node(package="camera_ros", executable="camera_node", name="camera", output="screen",

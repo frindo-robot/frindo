@@ -363,9 +363,24 @@ to learn on.
 > `NORMAL` needs that second command to switch the motors on. MC1 goes back to `SLOW` whenever it is
 > switched off.
 
-**If the robot stops and won't restart**, MC1 has found a problem and stopped the motors on purpose,
-for example because the battery is low. Terminal 1 shows the reason. Once you have dealt with it,
-switch the motors back on with the `enable` command above.
+**If the robot stops and MC1's red light flashes**, MC1 has found a problem and stopped the motors
+on purpose, for example because a wheel was blocked or the battery is low. This is called a
+**fault**. The motors stay off until you switch them back on, so the robot can't suddenly drive off
+again by itself.
+
+1. Look in terminal 1 for a line starting `controller FAULT:`. The word after it is the reason, and
+   [Faults](#faults) below says what each one means. Deal with the cause first.
+2. Switch the motors back on. In terminal 2, press **Ctrl-C**, then:
+
+   ```bash
+   ros2 service call /orcp_driver/enable std_srvs/srv/SetBool "{data: true}"
+   ros2 run teleop_twist_keyboard teleop_twist_keyboard
+   ```
+
+> [!WARNING]
+> Don't press the reset button on MC1 to clear a fault. Resetting MC1 cuts its USB connection, and
+> the driver does not reconnect by itself, so nothing works until you restart the driver. If you
+> have pressed it, press **Ctrl-C** in both terminals and start again from terminal 1.
 
 ---
 
@@ -478,13 +493,32 @@ Cutting the power without shutting down can damage the microSD card.
 | `ModuleNotFoundError: No module named 'orcp'` | The `pip install` in step 6 did not run. Run it again |
 | `ImportError: cannot import name 'HoldRefused'` | An old version of the `orcp` library. Run `pip install --break-system-packages --upgrade orcp` |
 | `held broken packages` while installing | The software source fix in step 4 was missed. Run it, then try again |
-| `/dev/mc1` does not exist | Check the USB cable is in J7 and MC1's red light is blinking. MC1 needs the battery even when the Pi is on |
+| `/dev/mc1` does not exist | Check the USB cable is in J7 and MC1's light is on. MC1 needs the battery even when the Pi is on |
+| The robot stops and MC1's red light flashes | A fault. See [step 9](#step-9-drive-the-robot) and [Faults](#faults) |
+| Nothing works after pressing MC1's reset button, or after unplugging its USB cable | The driver has lost its connection and does not reconnect by itself. Press Ctrl-C and start the driver again |
 | Permission denied on `/dev/mc1` | You are not in the `dialout` group yet. Check step 7, and reboot |
 | Odd errors, timeouts or garbled replies from MC1 | Two programs are talking to MC1 at once, perhaps a second driver, the `mc1_set.py` script or the configurator. Only one can run at a time: stop the others |
 | The robot does nothing and the driver shows `ESTOP` or `CHARGER` | Check the links or switches on J3 and J2 |
 | The robot races off on a small command | An encoder is counting backwards. Repeat part 2 of [step 14 of the chassis build](../../BUILD.md#step-14-configure-mc1-for-frindo) |
 | Turns come out wider than they should | Check that `motor.max_rads` is still 8.0 and the speed caps match your wheel radius and track width |
 | Settings have gone after switching off | They were not saved. `mc1_set.py` saves automatically; in the configurator, click **Save to Flash** |
+
+### Faults
+
+When MC1 stops the motors because of a fault, the driver prints `controller FAULT:` and the reason.
+These are the ones you are most likely to see:
+
+| Reason | What it means | What to do |
+|---|---|---|
+| `ENCODER_STALL` | MC1 was driving a wheel but its encoder said it wasn't turning | Check nothing is jamming the wheel, and that the encoder cable is plugged in. If it happens every time a wheel should turn, check the JP1 jumper is fitted |
+| `MOTOR_LEFT`, `MOTOR_RIGHT`, `MOTOR_BOTH` | A motor drew far too much current, often because the wheel was stalled against something | Free the wheel. If it happens with the wheels off the table, check the motor wires for a short |
+| `OVERCURRENT_LEFT`, `OVERCURRENT_RIGHT`, `OVERCURRENT_BOTH` | A motor drew more than its set limit for too long | Usually pushing against a wall or a carpet edge. Back off and carry on |
+| `LOWBATT` | The battery is nearly flat | Charge it. Switching the motors back on won't last |
+| `HEARTBEAT` | In `NORMAL` mode, MC1 stopped hearing from the driver | Was the driver stopped or the Pi very busy? Restart the driver if it has stopped |
+| `ESTOP`, `CHARGER` | The emergency stop or charger input on J3 or J2 is open | Check the links or switches on J3 and J2 |
+
+After any of these, switch the motors back on as in [step 9](#step-9-drive-the-robot). If the same
+fault comes straight back, the cause is still there.
 
 ---
 

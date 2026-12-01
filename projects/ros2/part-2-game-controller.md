@@ -17,6 +17,7 @@ Allow an hour.
 - [Step 3: Install the controller software](#step-3-install-the-controller-software)
 - [Step 4: Check the Pi can see the controller](#step-4-check-the-pi-can-see-the-controller)
 - [Step 5: Drive the robot](#step-5-drive-the-robot)
+- [If the robot stops and MC1's red light flashes](#if-the-robot-stops-and-mc1s-red-light-flashes)
 - [How it keeps the robot safe](#how-it-keeps-the-robot-safe)
 - [If something doesn't work](#if-something-doesnt-work)
 
@@ -206,11 +207,13 @@ Then check these, which are the ones Frindo's settings use:
 | Push the left stick left | `axes` position 0 goes up towards `1.0` |
 | Hold R1 | `buttons` position 5 changes to `1` |
 | Hold L1 | `buttons` position 4 changes to `1` |
+| Press Options (the small button to the right of the touchpad) | `buttons` position 9 changes to `1` |
 
 Positions are counted from 0, so the first number in each list is position 0.
 
 If your numbers are different, for example because you are using another controller, edit
-`~/frindo/projects/ros2/files/frindo_gamepad.yaml` to match. If pushing the stick forward makes the
+`~/frindo/projects/ros2/files/frindo_gamepad.yaml` to match. For a different reset button, see
+the start of `frindo_pad_reset.py` in the same folder. If pushing the stick forward makes the
 number go **down**, put a minus sign in front of both linear scale values in that file.
 
 Press Ctrl-C in both terminals when you have finished.
@@ -227,8 +230,8 @@ Start everything with one command:
 ros2 launch ~/frindo/projects/ros2/files/frindo_gamepad.launch.py
 ```
 
-This starts the MC1 driver, the controller reader and the speed converter, and switches the motors
-on after 5 seconds. It also puts MC1 into its faster `NORMAL` mode, so Frindo can reach its full
+This starts the MC1 driver, the controller reader, the speed converter and the reset button, and
+switches the motors on after 5 seconds. It also puts MC1 into its faster `NORMAL` mode, so Frindo can reach its full
 speed.
 
 | Control | Does |
@@ -236,6 +239,7 @@ speed.
 | Hold **R1** | Drive. Nothing moves unless you are holding it |
 | **Left stick** | Forward, backward and turning, all on one stick |
 | Hold **L1** as well | Turbo, the robot's full speed |
+| Press **Options** | Reset: switches the motors back on after a fault. See the next section |
 
 With the left stick:
 
@@ -248,6 +252,33 @@ Once everything works on the block, put the robot on the floor and drive. Press 
 everything, and shut down as in part 1 when you have finished.
 
 **Next:** part 3, adding a camera, is coming soon.
+
+---
+
+## If the robot stops and MC1's red light flashes
+
+MC1 has found a problem and stopped the motors on purpose, for example because a wheel was blocked
+or the battery is low. This is called a **fault**. MC1 keeps the motors off until it is told to
+carry on, so the robot can't suddenly drive off again by itself. Holding R1 does nothing until then.
+
+1. **Find out why.** Look at the terminal where you started the launch file. A red line appears
+   when the fault happens:
+
+   ```
+   [ERROR] [frindo_pad_reset]: MC1 FAULT ENCODER_STALL: the motors are stopped. ... Press Options to reset
+   ```
+
+   The word after `MC1 FAULT` is the reason. The [Faults](part-1-teleop.md#faults) table in part 1
+   says what each one means and what to check.
+2. **Deal with the cause**, for example free a jammed wheel or charge the battery. If you don't, the
+   same fault comes straight back.
+3. **Press Options** on the controller. The terminal shows `Reset: motors switched back on` and
+   MC1's light goes back to normal. Hold R1 and drive on.
+
+> [!WARNING]
+> Don't press the reset button on MC1 itself. It restarts MC1, which cuts its USB connection, and
+> the driver does not reconnect by itself, so nothing works until you restart the launch file. If
+> you have pressed it, press **Ctrl-C** and run the `ros2 launch` command again.
 
 ---
 
@@ -291,5 +322,8 @@ switch, or an emergency stop button on J3 if you have fitted one.
 | The robot turns the wrong way | Put a minus sign in front of both angular scale values in `frindo_gamepad.yaml`. Do not change the motor or encoder direction settings, which are already right |
 | The robot creeps with nobody touching the controller | The stick does not quite centre. Raise `deadzone` in the launch file from `0.10` to `0.15` |
 | Turbo makes no difference | MC1 is in `SLOW` mode, which limits power whatever you ask for. The launch file sets `NORMAL`, so check it started without errors |
-| The motors did not switch on | The switch-on command ran before the driver connected. Run `ros2 service call /orcp_driver/enable std_srvs/srv/SetBool "{data: true}"` |
+| The robot stops and MC1's red light flashes | A fault. See [If the robot stops and MC1's red light flashes](#if-the-robot-stops-and-mc1s-red-light-flashes) |
+| Options does nothing | Check `buttons` position 9 changes when you press it, as in step 4. If you see `The MC1 driver is not running`, the driver has stopped: press Ctrl-C and launch again |
+| Nothing works after pressing MC1's reset button, or after unplugging its USB cable | The driver has lost its connection and does not reconnect by itself. Press Ctrl-C and launch again |
+| The motors did not switch on | The switch-on command ran before the driver connected. Press Options |
 | `/dev/mc1` errors, or other driver problems | See the table at the end of [part 1](part-1-teleop.md#if-something-doesnt-work) |

@@ -9,8 +9,6 @@
 !/guide-images/
 !/3D files/
 !/projects/
-# Part 3 is still being tested: remove this line to publish it.
-/projects/ros2/part-3-camera.md
 
 .DS_Store
 __pycache__/

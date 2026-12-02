@@ -59,13 +59,17 @@ def generate_launch_description():
         ExecuteProcess(output="screen",
                        cmd=["python3", os.path.join(HERE, "frindo_pad_reset.py")]),
 
-        # Part 3: the camera, sending compressed pictures that Foxglove can show.
-        Node(package="camera_ros", executable="camera_node", name="camera", output="screen",
-             parameters=[{"width": 640, "height": 480}],
-             condition=IfCondition(camera)),
+        # Part 3: the camera, sending JPEG pictures on /camera/image/compressed for Foxglove.
+        # Needs frindo_camera_build.sh to have been run once. See frindo_camera.py for why it is
+        # used instead of the camera_ros package.
+        ExecuteProcess(output="screen",
+                       cmd=["python3", os.path.join(HERE, "frindo_camera.py")],
+                       condition=IfCondition(camera)),
 
         Node(package="foxglove_bridge", executable="foxglove_bridge", output="screen",
-             parameters=[{"port": 8765}],
+             # "::" listens on IPv6 as well as IPv4. Computers often look up frindo.local as
+             # IPv6 first, and Foxglove does not fall back to IPv4 if that is refused.
+             parameters=[{"port": 8765, "address": "::"}],
              condition=IfCondition(camera)),
 
         # Switch the motors on once the driver has connected. NORMAL mode needs this; the

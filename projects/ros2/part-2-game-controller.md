@@ -255,7 +255,7 @@ With the left stick:
 Once everything works on the block, put the robot on the floor and drive. Press **Ctrl-C** to stop
 everything, and shut down as in part 1 when you have finished.
 
-**Next:** part 3, adding a camera, is coming soon.
+**Next:** [part 3: add a camera](part-3-camera.md).
 
 ---
 

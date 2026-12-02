@@ -12,7 +12,7 @@ you can stop after any of them.
 |---|---|---|
 | [Part 1: drive it from a keyboard](part-1-teleop.md) | A Raspberry Pi 5 | A ROS 2 robot you drive from your computer's keyboard |
 | [Part 2: add a game controller](part-2-game-controller.md) | A PlayStation DualSense controller | Smooth, proportional driving, with a safety button you hold to drive |
-| Part 3: add a camera *(coming soon)* | A Raspberry Pi camera | A live view from the robot on your computer |
+| [Part 3: add a camera](part-3-camera.md) | A Raspberry Pi camera | A live view from the robot on your computer |
 
 Each part has its own parts list, so you only buy what you need for the part you are on.
 

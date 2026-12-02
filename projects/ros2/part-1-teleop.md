@@ -68,7 +68,7 @@ If you are not using the Rapid Integration Kit, make up the Pi power cable first
 
 1. **Fit the mount.** Fix the Pi mount near the middle of the deck with four M3 x 10 mm screws,
    with an M3 washer and nut on each under the deck. The photos also show the camera mount at the
-   front edge of the deck, which you add in part 3 (coming soon). Leave that space free.
+   front edge of the deck, which you add in [part 3](part-3-camera.md). Leave that space free.
 2. **Fit the heatsink** to the Pi, following the instructions that come with it.
 3. **Fit the Pi** to its mount with four M2.5 x 5 mm screws. Its USB and Ethernet ports face the
    back of the robot.

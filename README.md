@@ -17,6 +17,8 @@ limiting and encoder odometry for you.
 2. **Choose a project.** The [Frindo projects](projects/README.md) show you what to put on the deck,
    each with its own parts list. The first is a [ROS 2 robot](projects/ros2/README.md) in three
    parts: keyboard driving, a game controller, then a camera.
+3. **Share what you build.** [Contributing to Frindo](CONTRIBUTING.md) explains how to add your own
+   project. It doesn't have to use the same parts as the guides.
 
 The [3D print files](3D%20files) are STL files, plus ready-made print sets in `.3mf`.
 

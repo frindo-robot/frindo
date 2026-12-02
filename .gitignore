@@ -3,6 +3,8 @@
 /*
 !/.gitignore
 !/README.md
+!/CONTRIBUTING.md
+!/.github/
 !/BUILD.md
 !/make-guide-images.py
 !/LICENSE

@@ -8,5 +8,24 @@ buy, then takes you through every step.
 |---|---|---|
 | [ROS 2 robot](ros2/README.md) | A Raspberry Pi 5 robot running ROS 2. Drive it from a keyboard, then a game controller, then add a camera and watch what it sees | A built and configured Frindo chassis, a Raspberry Pi 5 |
 
-More projects will follow. If you have built something with Frindo and would like to share it,
-email [hello@frindo.org](mailto:hello@frindo.org).
+## Community projects
+
+Projects written and maintained by the people who built them. They may use different parts from
+the guides above. Questions about a community project go to its author.
+
+| Project | What you end up with | By |
+|---|---|---|
+| *None yet. Yours could be the first.* | | |
+
+### Linked projects
+
+Projects published elsewhere, by their authors.
+
+| Project | What you end up with | By |
+|---|---|---|
+| *None yet.* | | |
+
+## Share your own project
+
+Built something with Frindo? [Contributing to Frindo](../CONTRIBUTING.md) explains how to add it
+here, or how to get a link to it listed.

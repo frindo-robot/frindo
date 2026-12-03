@@ -7,6 +7,7 @@ buy, then takes you through every step.
 | Project | What you end up with | You need |
 |---|---|---|
 | [ROS 2 robot](ros2/README.md) | A Raspberry Pi 5 robot running ROS 2. Drive it from a keyboard, then a game controller, then add a camera and watch what it sees | A built and configured Frindo chassis, a Raspberry Pi 5 |
+| [ROS 2 robot for less](ros2-zero/README.md) | The same ROS 2 robot on a Raspberry Pi Zero 2 W, at a fraction of the cost. Keyboard, game controller and camera, with its limits stated up front | A built and configured Frindo chassis, a Raspberry Pi Zero 2 W |
 
 ## Community projects
 

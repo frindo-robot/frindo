@@ -16,6 +16,10 @@ you can stop after any of them.
 
 Each part has its own parts list, so you only buy what you need for the part you are on.
 
+> [!TIP]
+> **On a budget?** [ROS 2 robot for less](../ros2-zero/README.md) builds the same robot on a
+> Raspberry Pi Zero 2 W, and says up front what it can't do.
+
 ## Before you start
 
 - **Build the chassis first.** Follow the [chassis build guide](../../BUILD.md) to the end of

@@ -188,12 +188,19 @@ the graphical tools, which a robot with no screen has no use for.
 
 ## Step 6: Install the MC1 driver
 
-Install Python's package installer, and the `orcp` library the driver uses to talk to MC1:
+Install Python's package installer:
 
 ```bash
 sudo apt install -y python3-pip git
+```
+
+When that has finished, install the `orcp` library the driver uses to talk to MC1:
+
+```bash
 pip install --break-system-packages orcp
 ```
+
+It should end with `Successfully installed orcp`.
 
 `--break-system-packages` sounds alarming, but it only tells `pip` it is allowed to install
 alongside Ubuntu's own Python packages, which is what you want here.
@@ -490,6 +497,7 @@ Cutting the power without shutting down can damage the microSD card.
 | What you see | What to do |
 |---|---|
 | `ros2: command not found` | That terminal is not set up for ROS 2. Check the three `echo` lines in step 6, then log out and in again |
+| `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!` when you log in | Your computer remembers a different Pi called `frindo`, perhaps from a card you wrote before or another robot. That's expected after writing a new card. On your computer, run `ssh-keygen -R frindo.local`, then log in again and type `yes` |
 | `ModuleNotFoundError: No module named 'orcp'` | The `pip install` in step 6 did not run. Run it again |
 | `ImportError: cannot import name 'HoldRefused'` | An old version of the `orcp` library. Run `pip install --break-system-packages --upgrade orcp` |
 | `held broken packages` while installing | The software source fix in step 4 was missed. Run it, then try again |

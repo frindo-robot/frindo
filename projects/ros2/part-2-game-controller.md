@@ -129,13 +129,15 @@ Within a few seconds a line appears with the controller's address and the name
 [NEW] Device 7C:66:EF:12:34:56 DualSense Wireless Controller
 ```
 
-Use your own controller's address in place of `7C:66:EF:12:34:56` below:
+Use your own controller's address in place of `7C:66:EF:12:34:56` below. Leave the scan running
+until the controller is connected: turning it off first makes the Pi forget the controller, and
+`pair` answers `Device ... not available`.
 
 ```
-scan off
 pair 7C:66:EF:12:34:56
 trust 7C:66:EF:12:34:56
 connect 7C:66:EF:12:34:56
+scan off
 exit
 ```
 
@@ -319,8 +321,9 @@ switch, or an emergency stop button on J3 if you have fitted one.
 |---|---|
 | `joy_enumerate_devices` shows a heading but no controller | Not in the `input` group. See the end of step 1, and reboot |
 | Paired and connected, but no controller appears | The Bluetooth settings in step 1 did not take effect. Check both `grep` commands, then `sudo systemctl restart bluetooth` and reconnect |
+| `Device ... not available` when you type `pair` | The scan was turned off, or the controller left pairing mode. Type `scan on`, put the controller back into pairing mode, and pair again once its `[NEW] Device` line appears |
 | The controller will not pair | Turn off Bluetooth on any other device it has paired with, then try step 2 again |
-| The controller won't reconnect | Press **only** the PS button. Holding Create and PS together puts it into pairing mode instead. If PS alone doesn't work, check you ran `trust` in step 2 |
+| The controller won't reconnect | Press **only** the PS button. Holding Create and PS together puts it into pairing mode instead. If PS alone doesn't work, log in to the Pi and run `bluetoothctl info` followed by the controller's address. If it shows `Paired: no`, the pairing didn't complete: in `bluetoothctl`, type `remove` followed by the address, then pair again as in step 2 |
 | The robot does nothing | Are you holding R1? Check `buttons` position 5 changes in step 4 |
 | The robot stops while you hold the stick | The controller has gone to sleep or lost its connection. Press PS. If it keeps happening, check the controller's battery |
 | The robot turns the wrong way | Put a minus sign in front of both angular scale values in `frindo_gamepad.yaml`. Do not change the motor or encoder direction settings, which are already right |

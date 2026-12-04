@@ -300,10 +300,12 @@ colcon build --symlink-install --executor sequential
 ```
 
 Download the Frindo files, which include two small helper scripts used in step 11 and the game
-controller files for part 2:
+controller files for part 2. These commands download only the folder the robot uses, not the
+photos and 3D print files for the rest of the project:
 
 ```bash
-git clone --depth 1 https://github.com/frindo-robot/frindo.git ~/frindo
+git clone --depth 1 --filter=blob:none --sparse https://github.com/frindo-robot/frindo.git ~/frindo
+git -C ~/frindo sparse-checkout set projects/ros2/files
 ```
 
 Finally, set every new terminal up for ROS 2 automatically. Copy these lines exactly, including

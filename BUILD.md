@@ -90,7 +90,7 @@ Everything else below is needed either way.
 |---|---|---|
 | [50 mm OD, 40 mm ID O-ring](https://www.amazon.co.uk/dp/B0GSZ66ZXH?th=1) | 2 | 2 |
 | [Miniature ball castor](https://www.amazon.co.uk/dp/B0CQ721G26?th=1). Do not use the self-adhesive pads | 2 | 3 |
-| [12 V, 47:1 metal gearmotor with 48 CPR encoder](https://www.pololu.com/product/4885) (Pololu item #4885 or equivalent). Its connector needs changing to fit MC1: see [Motor connectors](#motor-connectors). *(or use the RIK)* | 2 | 5 |
+| A 12 V 25D gearmotor with a 4 mm D-shaft and a quadrature encoder — any motor meeting the [drop-in spec](#choosing-the-gearmotors) works. The reference motor is the [Pololu #4885](https://www.pololu.com/product/4885) (12 V, 47:1, 48 CPR). Its connector needs changing to fit MC1: see [Motor connectors](#motor-connectors). *(or use the RIK)* | 2 | 5 |
 | [Battery pack](https://www.amazon.co.uk/dp/B0928GTP85) (this build uses an 11.1 V, 5200 mAh LiPo with an XT60 connector). The largest pack that fits is 150 x 50 x 28 mm | 1 | 7 |
 | [Velcro strap, 20 to 25 mm wide](https://www.amazon.co.uk/dp/B0GGH11QQN?th=1): about 220 mm cut from a roll plus a buckle, or a 200 mm pre-cut strap with an integrated buckle | 1 | 7 |
 | [Motion Core MC1 PCB](https://firstlayerrobotics.com/shop), USB version. Comes with the JP1 jumper | 1 | 9 |
@@ -102,6 +102,32 @@ Everything else below is needed either way.
 
 The screws, nuts and washers in this guide are standard metric hardware, available from any good
 fastener supplier or as an assorted kit. Keep to the stated lengths.
+
+### Choosing the gearmotors
+
+Frindo is not tied to one motor. Any **25D gearmotor** that meets this spec is a drop-in — it bolts
+to the mount, takes the printed wheel, and runs on the factory MC1 settings in
+[step 14](#step-14-configure-mc1-for-frindo) with nothing to reconfigure. The reference motor, which
+this guide is built and measured around and which comes in the Rapid Integration Kit, is the
+[Pololu #4885](https://www.pololu.com/product/4885).
+
+| Requirement | Value | Why |
+|---|---|---|
+| Format | 25D metal gearmotor | Fits the mount and its two M3 fixing holes |
+| Body length | 74 mm max (the reference motor is 66 mm) | Must seat in the chassis motor pocket |
+| Supply | 12 V nominal | Matches the 3S battery and the speed caps |
+| Output shaft | 4 mm D-shaft | The printed wheel hub push-fits onto it |
+| Encoder | Quadrature, two channels (A and B) | MC1 closes the speed loop and counts odometry from it |
+| Resolution | ≈ 2249 counts per output-shaft revolution | This is the factory `kin.counts_per_rev`; match it and distance, speed and odometry are right with no setup |
+
+> Match the **resolution**, not the ratio on the label. The reference motor's "47:1" gearbox is
+> really 46.85:1, which with its 48 CPR encoder gives ≈ 2249 counts per output revolution. A motor
+> sold as "47:1" by another maker, or with a different encoder, will count a little differently — it
+> will still drive, but its distance and speed readings stay off until `kin.counts_per_rev` is set
+> to its own figure — a one-field change in the free
+> [Motion Core configurator](https://firstlayerrobotics.com/motion-core/configurator) you use in
+> [step 14](#step-14-configure-mc1-for-frindo). For a fit-and-forget build, match the reference
+> motor's resolution, or use it.
 
 ### Optional chassis accessories
 
@@ -391,7 +417,7 @@ In **Configuration**, set these values:
 |---|---|---|
 | Wheel radius (`kin.wheel_radius`) | Kinematics | 0.026 |
 | Track width (`kin.track_width`) | Kinematics | 0.172 |
-| Encoder counts per output rev (`kin.counts_per_rev`) | Kinematics | 2249, the factory value, which is already correct for the motors in this guide |
+| Encoder counts per output rev (`kin.counts_per_rev`) | Kinematics | 2249, the factory value, which is already correct for any motor that meets the [drop-in spec](#choosing-the-gearmotors) |
 | Linear velocity cap (`kin.max_v`) | Velocity command clamps | 0.208 |
 | Angular velocity cap (`kin.max_w`) | Velocity command clamps | 2.419 |
 | Wheel speed ceiling per side (`motor.max_rads`) | Motor protection | Leave it at 8.0 |
@@ -457,8 +483,8 @@ To turn it into a robot you can drive around the room, add a computer to the dec
 
 ## Motor connectors
 
-The Pololu gearmotors come with all six wires ending in a single 0.1″ header, which does not fit MC1.
-MC1 needs two connectors on each motor:
+Most 25D gearmotors, the reference Pololu motor included, come with all six wires ending in a single
+0.1″ header, which does not fit MC1. MC1 needs two connectors on each motor:
 
 - **Motor power:** a 2-pin Molex Mini-Fit Jr., for J9 (left) or J11 (right)
 - **Encoder:** a 5-pin JST XH, for J8 (left) or J10 (right)
@@ -475,20 +501,20 @@ ways to do it.
 
 ### Wiring
 
-Options B and C use this wiring. The wire colours are Pololu's.
+Options B and C use this wiring. Wire by **function**, not by colour: match each MC1 pin to the
+motor's function from the motor's own datasheet. The last column gives the reference Pololu motor's
+colours as an example — another maker's 25D motor may use different colours, or the same colours for
+different signals, so confirm against its datasheet before you start.
 
-If you use a motor from another maker, check its wiring against this table before you start. Other
-makers may use the same colours for different signals.
-
-| Pololu wire | Function | MC1 connector | Pin |
+| Function | MC1 connector | Pin | Pololu wire (reference) |
 |---|---|---|---|
-| Red | Motor power | Motor (J9 or J11) | 1 (M+) |
-| Black | Motor power | Motor (J9 or J11) | 2 (M−) |
-| Green | Encoder GND | Encoder (J8 or J10) | 1 (GND) |
-| Blue | Encoder supply | Encoder (J8 or J10) | 2 (VIN) |
-| Yellow | Encoder A | Encoder (J8 or J10) | 3 (A) |
-| White | Encoder B | Encoder (J8 or J10) | 4 (B) |
-| | Not used | Encoder (J8 or J10) | 5 (shield), leave empty |
+| Motor power + | Motor (J9 or J11) | 1 (M+) | Red |
+| Motor power − | Motor (J9 or J11) | 2 (M−) | Black |
+| Encoder GND | Encoder (J8 or J10) | 1 (GND) | Green |
+| Encoder supply | Encoder (J8 or J10) | 2 (VIN) | Blue |
+| Encoder A | Encoder (J8 or J10) | 3 (A) | Yellow |
+| Encoder B | Encoder (J8 or J10) | 4 (B) | White |
+| Not used | Encoder (J8 or J10) | 5 (shield), leave empty | — |
 
 Find pin 1 from the pin 1 marking on the board. Do not count the silkscreen labels from left to right,
 because they are printed in the opposite order to the pin numbers.

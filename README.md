@@ -34,7 +34,8 @@ complete kit with Motion Core MC1, so you don't have to source everything yourse
 - A desktop 3D printer. Everything prints in about 8 hours, using roughly 310 g of PLA.
   No printer? [Use a print service](#no-printer).
 - A [Motion Core MC1](https://firstlayerrobotics.com/motion-core) motor controller
-- Two 12 V gearmotors with encoders, and a 3S LiPo battery
+- Two 12 V 25D gearmotors with a 4 mm D-shaft and quadrature encoders (reference: Pololu #4885; any
+  motor meeting the [drop-in spec](BUILD.md#choosing-the-gearmotors) works), and a 3S LiPo battery
 - Whatever your project puts on the deck. The ROS 2 project uses a Raspberry Pi 5, and adds a
   game controller and a camera if you want them.
 
